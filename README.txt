@@ -22,14 +22,14 @@ venv\Scripts\activate
 python seed.py          
 uvicorn main:app --reload
 
-then I Opened the API docs to try out the endpoints:
+then I opened the API docs to try out the endpoints:
 Server start: http://127.0.0.1:8000
 
 Swagger UI (API playground): http://127.0.0.1:8000/docs 
 
 My Workflow:
 
-I started by creating colleges, students, and events, though I also had the option to use seed.py to quickly populate some sample data. After that, I registered students to the events using POST /register, marked their attendance with POST /attendance, and submitted feedback for the students who were present using POST /feedback.
+First I created my doc Approach and My design doc with the help of GPT structure and used Miro for visualising my Er daigram,this helped me with the start of my workflow to then move forward with the tech stack, so then I started by creating colleges, students, and events. However, I also had the option to use seed.py to quickly populate some sample data. After that, I registered students to the events using POST /register, marked their attendance with POST /attendance, and submitted feedback for the students who were present using POST /feedback.
 Once all the data was in, I generated the different reports using the GET endpoints—checking event popularity, attendance percentages, average feedback scores, the top 3 most active students, and individual student participation. I found it helpful to customize JSON payloads in Swagger so I could test everything quickly and take clear screenshots for the report document.
 
 Notes & Edge Cases:

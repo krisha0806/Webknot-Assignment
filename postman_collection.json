@@ -1,0 +1,153 @@
+{
+  "info": {
+    "name": "Campus Event Management Prototype",
+    "_postman_id": "12345-abcde",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8000/health"
+      }
+    },
+    {
+      "name": "Create College",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8000/colleges",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"REVA University\", \"location\": \"Bengaluru\"}"
+        }
+      }
+    },
+    {
+      "name": "Create Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8000/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Student 1\", \"email\": \"s1@example.com\", \"college_id\": 1}"
+        }
+      }
+    },
+    {
+      "name": "Create Event",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8000/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"college_id\": 1, \"name\": \"AI Workshop\", \"type\": \"Workshop\", \"date\": \"2025-09-30\", \"capacity\": 50}"
+        }
+      }
+    },
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8000/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"student_id\": 1, \"event_id\": 1}"
+        }
+      }
+    },
+    {
+      "name": "Attendance",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8000/attendance",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"student_id\": 1, \"event_id\": 1, \"status\": \"present\"}"
+        }
+      }
+    },
+    {
+      "name": "Feedback",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8000/feedback",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"student_id\": 1, \"event_id\": 1, \"rating\": 5}"
+        }
+      }
+    },
+    {
+      "name": "Popularity Report",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8000/reports/popularity"
+      }
+    },
+    {
+      "name": "Attendance Report",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8000/reports/attendance?event_id=1"
+      }
+    },
+    {
+      "name": "Feedback Report",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8000/reports/feedback"
+      }
+    },
+    {
+      "name": "Top Students",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8000/reports/top-students"
+      }
+    },
+    {
+      "name": "Student Participation",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8000/reports/student-participation?student_id=1"
+      }
+    }
+  ]
+}
